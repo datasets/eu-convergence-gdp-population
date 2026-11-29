@@ -17,8 +17,8 @@ Labels as given in the API responses:
 
 Notes:
 
-- **Choice of GDP table.** Eurostat publishes GDP per head in PPS relative to the EU in three places: tec00114 (index, whole numbers, 2014-2025 only in its current release), prc_ppp_ind (index, whole numbers, 1995-2024 in a release dated 10 July 2025) and nama_10_pc (percentage, one decimal, 1975 or later to 2025, updated 27 November 2026). This dataset uses nama_10_pc only, so the whole series is one vintage and needs no splicing. On 29 November 2026 its Romanian values rounded to whole numbers match tec00114 to within one point in every year 2014-2025 (2025: 78.0 and 78), while the older prc_ppp_ind vintage differs by up to 3.5 points (Romania 2023: 74.5 here, 78 there).
-- **Net migration is a residual.** CNMIGRAT is derived by Eurostat as total population change minus natural change, so it carries statistical adjustments as well as migration. For a few country-years with a break in the January population (for example Bulgaria 2012, Germany 2010), population change does not equal natural change plus CNMIGRAT; the values are kept as published.
+- **Choice of GDP table.** This dataset uses nama_10_pc for the entire GDP series, without splicing tables. The archived extract covers 2000-2025 and carries Eurostat's updated timestamp of 27 November 2026. Romania's GDP per head in PPS as a percentage of the EU-27 average is 74.5 in 2023 and 78.0 in 2025.
+- **Net migration is a residual.** Eurostat defines CNMIGRAT as total population change minus natural change, including statistical adjustment. Nevertheless, some published population stocks and components do not reconcile in this extract. Bulgaria's 2012 discrepancy is -81,996 and Germany's 2010 discrepancy is -1,529,537. Break flags do not identify every discrepancy; the values are retained unchanged.
 - The build copies every value and flag as published and adds only country names and EU accession years.
 
 ## Licence
@@ -33,8 +33,8 @@ From Eurostat's "Copyright notice and free re-use of data", https://ec.europa.eu
 
 > All data published on Eurostat's website can be regarded as belonging to Eurostat for the purpose of their reuse, with the exceptions stated below, or if it is explicitly stated otherwise.
 
-The exceptions (third-party publications, data for countries outside the EU, EFTA and candidate countries, certain Swiss, Liechtenstein and Austrian trade data) do not apply: every figure here is for an EU member state or the EU aggregate.
+The listed exceptions do not apply to these extracts: both API responses identify Eurostat as the source institution, every geography is an EU member state or the EU aggregate, and the figures are GDP and demographic statistics rather than the specified trade data. No third-party publications are included.
 
-Labelled CC-BY-4.0: the notice authorises reuse with acknowledgement of the source, which is the condition of CC BY 4.0, and the European Commission's reuse decision (2011/833/EU, as implemented since 2019) adopts CC BY 4.0 as the Commission's default licence. The README carries the source acknowledgement, says the data are an extract combined from two tables, and includes the non-responsibility disclaimer.
+Licence label: CC-BY-4.0. The archived Eurostat notice expressly authorises commercial and non-commercial reuse of statistical data with source acknowledgement and identifies CC BY 4.0 as the licence for its editorial content. The README acknowledges Eurostat, identifies this dataset as an extract combining two tables, and includes the non-responsibility disclaimer.
 
 Citation: Source: Eurostat, nama_10_pc and demo_gind (accessed 2026-11-29).

@@ -2,7 +2,7 @@
 
 Claims (README "What stands out", version retrieved 2026-11-29): Romania's GDP per head in PPS was 43.8% of the EU-27 average in 2007 and 78.0% in 2025 (provisional, flag `p`); the 34.2-point gain is the second largest of the 27 over 2007-2025, after Ireland (+74.0). Bulgaria went from 40.4% to 68.1%. In 2007 Bulgaria and Romania were the two lowest; in 2025 Bulgaria was lowest and Romania sixth lowest, above Greece, Latvia, Slovakia and Hungary. Romania's population fell 9.9%, from 21,130,503 (1 January 2007) to 19,041,322 (1 January 2026); the EU-27 grew 3.3%. Natural change summed over 2007-2025 is -1,284,815, 61% (61.5%) of the 2,089,181 fall; net migration plus statistical adjustment summed is -804,366. Bulgaria's population fell 15.2%, second after Latvia (16.5%).
 
-Also in README: 756 rows, 28 geographies, 2000-2026. Bulgaria 2012 identity gap 81,996.
+Also in README and PACK: 756 rows, 28 geographies, 2000-2026. Population identity holds in 680 of 702 country-year transitions (2000-2025); Bulgaria 2012 gap -81,996; Germany 2010 gap -1,529,537. Chart values: Romania 2000 index 26.4; Greece 2007 92.4 and 2025 69.6.
 
 Recompute (run in the dataset root; plain comma split is safe because no field contains a comma or quote: `grep -c '"' data/eu-gdp-population.csv` gives 0):
 
@@ -53,9 +53,28 @@ Output:
 }
 ```
 
+Second command (identity and chart values):
+
+```sh
+node -e 'const L=require("fs").readFileSync("data/eu-gdp-population.csv","utf8").trim().split("\n");const H=L[0].split(",");const R=L.slice(1).map(l=>Object.fromEntries(l.split(",").map((v,i)=>[H[i],v])));const g=(c,y)=>R.find(r=>r.geo==c&&r.year==y);let ok=0,n=0;const gap={};for(const r of R.filter(r=>r.geo!="EU27_2020"&&r.year<=2025)){const d=+g(r.geo,+r.year+1).population_1jan-r.population_1jan-r.natural_change-r.net_migration_plus_adjustment;n++;if(d==0)ok++;gap[r.geo+r.year]=d}console.log({identity_holds:ok+" of "+n,BG2012:gap.BG2012,DE2010:gap.DE2010,RO2000:g("RO",2000).gdp_per_capita_pps_index,EL2007:g("EL",2007).gdp_per_capita_pps_index,EL2025:g("EL",2025).gdp_per_capita_pps_index})'
+```
+
+Output:
+
+```
+{
+  identity_holds: '680 of 702',
+  BG2012: -81996,
+  DE2010: -1529537,
+  RO2000: '26.4',
+  EL2007: '92.4',
+  EL2025: '69.6'
+}
+```
+
 Things to check:
 
-- The 2007 and 2025 Romanian and Bulgarian index values against the Eurostat data browser for nama_10_pc (unit "Percentage of EU27 (from 2020) total per capita (based on million purchasing power standards, EU27 from 2020), current prices") and the archived `archive/nama_10_pc.json`. Values are compared with tec00114 in `archive/PROVENANCE.md`.
+- The 2007 and 2025 Romanian and Bulgarian index values against the Eurostat data browser for nama_10_pc (unit "Percentage of EU27 (from 2020) total per capita (based on million purchasing power standards, EU27 from 2020), current prices") and the archived `archive/nama_10_pc.json`. The GDP source choice is explained in `archive/PROVENANCE.md`.
 - January populations against demo_gind (JAN) and `archive/demo_gind.json`. Romania's 2026 figure carries flag `e` (estimated).
-- Romania: population 2026 = population 2007 + summed natural change + summed net migration plus adjustment exactly (identity_gap 0). Bulgaria: the gap of -81,996 comes from 2012 (a January population revision; see Caveats).
+- Romania: population 2026 equals population 2007 plus summed natural change and net migration plus statistical adjustment exactly. Bulgaria: the corresponding discrepancy is -81,996, entirely attributable arithmetically to the 2012 balance; its cause is not established by the archived extracts.
 - The licence quote against https://ec.europa.eu/eurostat/help/copyright-notice, and the CC-BY-4.0 label reasoning in PROVENANCE (statistical data: "reuse ... authorised provided the source is acknowledged").
