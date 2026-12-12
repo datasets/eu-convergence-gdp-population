@@ -1,14 +1,14 @@
 {
-  "retrieved": "2026-12-06",
+  "retrieved": "2026-12-12",
   "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
   "files": [
     {
       "name": "nama_10_pc.json",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?format=JSON&lang=EN&na_item=B1GQ&unit=PC_EU27_2020_HAB_MPPS_CP&unit=CP_PPS_EU27_2020_HAB&geo=EU27_2020&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE&sinceTimePeriod=2000",
       "bytes": 24045,
-      "sha256": "0db80570c0beaf9ff308b863a1c1ba4d3fa75737c66ade3761c9e216508c339b",
-      "eurostat_updated": "2026-12-02T23:00:00+0100",
-      "retrieved": "2026-12-06"
+      "sha256": "d25e6cec05519c2f8a45e2176f37e67e0d26872e6e080bdca39031d9c23933cc",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "retrieved": "2026-12-12"
     },
     {
       "name": "demo_gind.json",
@@ -16,14 +16,14 @@
       "bytes": 35198,
       "sha256": "f6d65c74f367bc5b4c88b510dbcb5ccee44fbf4793e2c67e375f9bebf9066b14",
       "eurostat_updated": "2026-11-26T11:00:00+0100",
-      "retrieved": "2026-12-06"
+      "retrieved": "2026-12-12"
     },
     {
       "name": "eurostat-copyright-notice.html",
       "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
-      "bytes": 179036,
-      "sha256": "d0e6b73450c289c122526417426785e0a95aec755335d324aac630b0041791f3",
-      "retrieved": "2026-12-06"
+      "bytes": 179053,
+      "sha256": "76b42c6674a6494d9d40e2325027faa1acf0058e0df10a2b8bccbbbe15d33b4e",
+      "retrieved": "2026-12-12"
     }
   ]
 }
